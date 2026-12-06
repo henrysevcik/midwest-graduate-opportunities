@@ -8,18 +8,73 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+knitr::opts_knit$set(root.dir = rprojroot::find_rstudio_root_file())
 ```
 
 ## Keys
 
-Which columns link the sources, and how you made them match.
+The three datasets are linked using AREA, a five-digit metropolitan area code. Each source was cleaned to use the same column name and character data type.
+
+```{r read-cleaned}
+bls_clean <- read_csv("data/processed/bls_clean.csv",
+                      col_types = cols(AREA = col_character()))
+
+census_clean <- read_csv("data/processed/census_clean.csv",
+                         col_types = cols(AREA = col_character()))
+
+bea_clean <- read_csv("data/processed/bea_clean.csv",
+                      col_types = cols(AREA = col_character()))
+```
 
 ## Join
 
+The BLS dataset serves as the primary dataset. Census and BEA data are joined using the metropolitan area code.
+
+```{r merge-data}
+merged_census <- bls_clean |>
+  left_join(census_clean, by = "AREA")
+
+merged_data <- merged_census |>
+  left_join(bea_clean, by = "AREA")
+```
+
 ## Check the join
 
-Rows before and after each join, and the rows that did not match.
+Compare row counts before and after each join and identify unmatched metropolitan areas.
+
+```{r check-join}
+nrow(bls_clean)
+nrow(merged_census)
+nrow(merged_data)
+
+anti_join(bls_clean, census_clean, by = "AREA")
+anti_join(bls_clean, bea_clean, by = "AREA")
+
+colSums(is.na(merged_data))
+```
+
+## Create additional variables
+
+Calculate cost-of-living-adjusted salaries, estimated rent burden, and employment opportunities relative to population.
+
+```{r calculated-variables}
+final_data <- merged_data |>
+  mutate(
+    adjusted_salary = round(A_MEDIAN / (cost_of_living / 100), 2),
+    annual_rent = median_rent * 12,
+    rent_burden_pct = round(annual_rent / A_MEDIAN * 100, 2),
+    salary_after_rent = A_MEDIAN - annual_rent,
+    jobs_per_1000_residents = round(TOT_EMP / population * 1000, 2)
+  )
+
+dim(final_data)
+head(final_data)
+```
 
 ## Save the final dataset
 
-Write to `../data/processed/`.
+```{r save-final}
+write_csv(final_data, "data/processed/final_data.csv")
+```
+

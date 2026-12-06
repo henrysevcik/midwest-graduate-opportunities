@@ -8,16 +8,158 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_knit$set(root.dir = rprojroot::find_rstudio_root_file())
 ```
 
 ## Read the raw data
 
-Read from `../data/raw/`.
+Import the four raw datasets acquired from the Bureau of Labor Statistics, U.S. Census Bureau, and Bureau of Economic Analysis.
+
+```{r read-raw-data}
+library(tidyverse)
+
+bls_raw <- read_csv("data/raw/bls_raw.csv",
+                    col_types = cols(.default = col_character()))
+
+census_rent <- read_csv("data/raw/census_rent.csv")
+
+census_population <- read_csv("data/raw/census_population.csv")
+
+bea_raw <- read_csv("data/raw/bea_raw.csv",
+                    col_types = cols(.default = col_character()))
+
+# Check dataset dimensions
+dim(bls_raw)
+dim(census_rent)
+dim(census_population)
+dim(bea_raw)
+```
+
 
 ## Clean each source
 
-Types, formats, missing values, duplicates.
+### Clean BLS employment and salary data
+
+Filter the dataset to ten Midwestern metropolitan areas and five business-related occupations. Select relevant variables, convert numerical columns, and remove duplicate records.
+
+```{r clean-bls}
+# Select metropolitan area codes
+metro_codes <- c(
+  "16980", # Chicago
+  "17140", # Cincinnati
+  "18140", # Columbus
+  "26900", # Indianapolis
+  "19820", # Detroit
+  "33340", # Milwaukee
+  "33460", # Minneapolis
+  "17410", # Cleveland
+  "28140", # Kansas City
+  "41180"  # St. Louis
+)
+
+# Select occupation codes
+occupation_codes <- c(
+  "13-2051", # Financial analysts
+  "13-1111", # Management analysts
+  "15-2031", # Operations research analysts
+  "13-1161", # Market research analysts
+  "13-2011"  # Accountants and auditors
+)
+
+# Filter and clean BLS data
+bls_clean <- bls_raw |>
+  filter(
+    AREA %in% metro_codes,
+    OCC_CODE %in% occupation_codes
+  ) |>
+  select(
+    AREA,
+    AREA_TITLE,
+    OCC_CODE,
+    OCC_TITLE,
+    TOT_EMP,
+    JOBS_1000,
+    LOC_QUOTIENT,
+    A_MEAN,
+    A_MEDIAN,
+    A_PCT25
+  ) |>
+  mutate(
+    across(
+      c(TOT_EMP, JOBS_1000, LOC_QUOTIENT,
+        A_MEAN, A_MEDIAN, A_PCT25),
+      ~ parse_number(.x, na = c("", "*", "**", "#"))
+    )
+  ) |>
+  distinct()
+
+# Examine cleaned data
+dim(bls_clean)
+head(bls_clean)
+
+# Check metropolitan areas
+unique(bls_clean$AREA_TITLE)
+
+# Check missing values
+colSums(is.na(bls_clean))
+```
+
+### Clean Census population and rent data
+
+Filter the Census datasets to our ten metropolitan areas and combine population and median monthly rent information.
+
+```{r clean-census}
+population_clean <- census_population |>
+  filter(GEO_ID %in% paste0("310M700US", metro_codes)) |>
+  transmute(
+    AREA = stringr::str_sub(GEO_ID, -5),
+    population = B01003_E001
+  )
+
+rent_clean <- census_rent |>
+  filter(GEO_ID %in% paste0("310M700US", metro_codes)) |>
+  transmute(
+    AREA = stringr::str_sub(GEO_ID, -5),
+    median_rent = B25064_E001
+  )
+
+census_clean <- population_clean |>
+  left_join(rent_clean, by = "AREA")
+
+dim(census_clean)
+print(census_clean)
+colSums(is.na(census_clean))
+```
+
+### Clean BEA cost-of-living data
+
+Filter the regional price parity data to our ten metropolitan areas and convert the cost-of-living index to a numeric variable.
+
+```{r clean-bea}
+bea_clean <- bea_raw |>
+  filter(GeoFips %in% metro_codes) |>
+  transmute(
+    AREA = GeoFips,
+    cost_of_living = parse_number(as.character(DataValue))
+  ) |>
+  distinct()
+
+dim(bea_clean)
+print(bea_clean)
+colSums(is.na(bea_clean))
+```
 
 ## Save the cleaned data
 
-Write to `../data/processed/`.
+Save the cleaned datasets for merging in the next stage of the project.
+
+```{r save-cleaned}
+dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
+
+write_csv(bls_clean, "data/processed/bls_clean.csv")
+write_csv(census_clean, "data/processed/census_clean.csv")
+write_csv(bea_clean, "data/processed/bea_clean.csv")
+
+list.files("data/processed")
+```
+

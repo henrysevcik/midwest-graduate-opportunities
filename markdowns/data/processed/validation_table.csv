@@ -1,0 +1,13 @@
+check,violations,status
+Missing values,0,PASS
+Duplicate city-occupation combinations,0,PASS
+Invalid salaries,0,PASS
+Invalid employment counts,0,PASS
+Invalid population,0,PASS
+Invalid rent,0,PASS
+Invalid cost of living,0,PASS
+Unmatched Census records,0,PASS
+Unmatched BEA records,0,PASS
+Unexpected row count,0,PASS
+Unexpected city count,0,PASS
+Unexpected occupation count,0,PASS

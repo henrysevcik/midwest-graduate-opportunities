@@ -1,0 +1,51 @@
+AREA,AREA_TITLE,OCC_CODE,OCC_TITLE,TOT_EMP,JOBS_1000,LOC_QUOTIENT,A_MEAN,A_MEDIAN,A_PCT25
+16980,"Chicago-Naperville-Elgin, IL-IN",13-1111,Management Analysts,36300,8.113999999999999,1.4,127990,120140,82860
+16980,"Chicago-Naperville-Elgin, IL-IN",13-1161,Market Research Analysts and Marketing Specialists,27750,6.202,1.11,82980,76380,59390
+16980,"Chicago-Naperville-Elgin, IL-IN",13-2011,Accountants and Auditors,41860,9.357000000000003,1,92100,81210,68750
+16980,"Chicago-Naperville-Elgin, IL-IN",13-2051,Financial and Investment Analysts,14970,3.3459999999999996,1.51,117210,102790,78550
+16980,"Chicago-Naperville-Elgin, IL-IN",15-2031,Operations Research Analysts,3560,0.7949999999999999,1.1399999999999997,105300,99890,76600
+17140,"Cincinnati, OH-KY-IN",13-1111,Management Analysts,5100,4.6659999999999995,0.8,98900,88910,68580
+17140,"Cincinnati, OH-KY-IN",13-1161,Market Research Analysts and Marketing Specialists,5460,4.997,0.89,80570,70410,50850
+17140,"Cincinnati, OH-KY-IN",13-2011,Accountants and Auditors,9960,9.115,0.97,86970,78860,63030
+17140,"Cincinnati, OH-KY-IN",13-2051,Financial and Investment Analysts,2190,2.003,0.91,99640,86840,68320
+17140,"Cincinnati, OH-KY-IN",15-2031,Operations Research Analysts,500,0.461,0.6599999999999999,108170,105840,79370
+17410,"Cleveland, OH",13-1111,Management Analysts,4820,4.644999999999999,0.8,93400,80220,62630
+17410,"Cleveland, OH",13-1161,Market Research Analysts and Marketing Specialists,5210,5.022999999999999,0.9,75560,70160,51560
+17410,"Cleveland, OH",13-2011,Accountants and Auditors,11530,11.122,1.1800000000000002,86310,78360,61840
+17410,"Cleveland, OH",13-2051,Financial and Investment Analysts,1910,1.839,0.8300000000000001,108040,95690,70790
+17410,"Cleveland, OH",15-2031,Operations Research Analysts,550,0.527,0.75,86890,78640,62560
+18140,"Columbus, OH",13-1111,Management Analysts,8070,7.435,1.28,91920,80740,65310
+18140,"Columbus, OH",13-1161,Market Research Analysts and Marketing Specialists,5770,5.319,0.9500000000000001,79910,73570,53350
+18140,"Columbus, OH",13-2011,Accountants and Auditors,11790,10.860000000000001,1.1599999999999997,91980,79810,63830
+18140,"Columbus, OH",13-2051,Financial and Investment Analysts,2440,2.248,1.02,105340,97480,73780
+18140,"Columbus, OH",15-2031,Operations Research Analysts,700,0.644,0.92,106020,109440,78900
+19820,"Detroit-Warren-Dearborn, MI",13-1111,Management Analysts,6650,3.481,0.6,104080,98200,75640
+19820,"Detroit-Warren-Dearborn, MI",13-1161,Market Research Analysts and Marketing Specialists,10970,5.745,1.03,82160,75780,53970
+19820,"Detroit-Warren-Dearborn, MI",13-2011,Accountants and Auditors,20750,10.868,1.1599999999999997,91040,80320,64290
+19820,"Detroit-Warren-Dearborn, MI",13-2051,Financial and Investment Analysts,4660,2.4389999999999996,1.1,106490,98180,77980
+19820,"Detroit-Warren-Dearborn, MI",15-2031,Operations Research Analysts,600,0.312,0.45,98750,89460,73810
+26900,"Indianapolis-Carmel-Greenwood, IN",13-1111,Management Analysts,5410,4.934,0.8500000000000001,103360,93770,66760
+26900,"Indianapolis-Carmel-Greenwood, IN",13-1161,Market Research Analysts and Marketing Specialists,6370,5.807999999999999,1.04,75140,65700,51590
+26900,"Indianapolis-Carmel-Greenwood, IN",13-2011,Accountants and Auditors,10760,9.812000000000001,1.04,86150,79560,62500
+26900,"Indianapolis-Carmel-Greenwood, IN",13-2051,Financial and Investment Analysts,1510,1.377,0.62,94700,81150,65760
+26900,"Indianapolis-Carmel-Greenwood, IN",15-2031,Operations Research Analysts,820,0.745,1.07,94540,83690,67520
+28140,"Kansas City, MO-KS",13-1111,Management Analysts,5070,4.632,0.8,102210,97140,74280
+28140,"Kansas City, MO-KS",13-1161,Market Research Analysts and Marketing Specialists,6890,6.299,1.1299999999999997,75740,65070,51370
+28140,"Kansas City, MO-KS",13-2011,Accountants and Auditors,11370,10.398,1.11,86120,79340,63090
+28140,"Kansas City, MO-KS",13-2051,Financial and Investment Analysts,2050,1.875,0.8500000000000001,95010,90920,66090
+28140,"Kansas City, MO-KS",15-2031,Operations Research Analysts,510,0.4670000000000001,0.6699999999999999,90380,83320,59270
+33340,"Milwaukee-Waukesha, WI",13-1111,Management Analysts,3090,3.767,0.65,116560,105180,81990
+33340,"Milwaukee-Waukesha, WI",13-1161,Market Research Analysts and Marketing Specialists,5200,6.349,1.1399999999999997,76870,72430,57460
+33340,"Milwaukee-Waukesha, WI",13-2011,Accountants and Auditors,7750,9.455000000000002,1.01,90070,79760,64780
+33340,"Milwaukee-Waukesha, WI",13-2051,Financial and Investment Analysts,1830,2.2319999999999998,1.01,105850,91270,77250
+33340,"Milwaukee-Waukesha, WI",15-2031,Operations Research Analysts,1330,1.6259999999999997,2.3299999999999996,81230,76980,63580
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-1111,Management Analysts,18030,9.334000000000001,1.61,113610,97390,77010
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-1161,Market Research Analysts and Marketing Specialists,18960,9.818000000000001,1.76,94290,85850,64020
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-2011,Accountants and Auditors,21950,11.365000000000002,1.21,94420,83260,68040
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-2051,Financial and Investment Analysts,5520,2.8569999999999998,1.29,109740,103200,81160
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",15-2031,Operations Research Analysts,1160,0.599,0.8600000000000001,98430,92840,76780
+41180,"St. Louis, MO-IL",13-1111,Management Analysts,6250,4.664999999999999,0.8,120680,102540,78690
+41180,"St. Louis, MO-IL",13-1161,Market Research Analysts and Marketing Specialists,6730,5.020999999999999,0.9,77790,67210,51860
+41180,"St. Louis, MO-IL",13-2011,Accountants and Auditors,12440,9.287999999999998,0.99,84050,77770,60310
+41180,"St. Louis, MO-IL",13-2051,Financial and Investment Analysts,2470,1.845,0.8400000000000001,97500,93080,68010
+41180,"St. Louis, MO-IL",15-2031,Operations Research Analysts,1560,1.165,1.6700000000000002,67780,52370,46570

@@ -8,7 +8,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
-```
+knitr::opts_knit$set(root.dir = rprojroot::find_rstudio_root_file())
 
 ## Source 1: Bureau of Labor Statistics (Web Scraping)
 
@@ -61,9 +61,9 @@ names(bls_raw)
 head(bls_raw)
 
 # Save the raw BLS dataset
-dir.create("../data/raw", recursive = TRUE, showWarnings = FALSE)
+dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 
-write_csv(bls_raw, "../data/raw/bls_raw.csv")
+write_csv(bls_raw, "data/raw/bls_raw.csv")
 ```
 
 
@@ -96,10 +96,10 @@ dim(census_rent)
 dim(census_population)
 
 # Save raw data
-dir.create("../data/raw", recursive = TRUE, showWarnings = FALSE)
+dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 
-write_csv(census_rent, "../data/raw/census_rent.csv")
-write_csv(census_population, "../data/raw/census_population.csv")
+write_csv(census_rent, "data/raw/census_rent.csv")
+write_csv(census_population, "data/raw/census_population.csv")
 ```
 
 
@@ -138,7 +138,7 @@ head(bea_raw)
 dim(bea_raw)
 
 # Save raw data
-write_csv(bea_raw, "../data/raw/bea_raw.csv")
+write_csv(bea_raw, "data/raw/bea_raw.csv")
 ```
 
 

@@ -1,5 +1,5 @@
 ---
-title: "04 Validate and Summarize"
+title: "04 Validate"
 output:
   html_document:
     toc: true
@@ -8,14 +8,94 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+knitr::opts_knit$set(root.dir = rprojroot::find_rstudio_root_file())
 ```
 
-## Validation rules
+## Read the final dataset
 
-## Validation table
+```{r read-final}
+final_data <- read_csv("data/processed/final_data.csv",
+                       col_types = cols(AREA = col_character()))
 
-The rows that break each rule.
+dim(final_data)
+```
+
+## Data validation
+
+Check for missing values, duplicate records, invalid values, and unmatched data.
+
+```{r validation}
+validation_table <- tibble(
+  check = c(
+    "Missing values",
+    "Duplicate city-occupation combinations",
+    "Invalid salaries",
+    "Invalid employment counts",
+    "Invalid population",
+    "Invalid rent",
+    "Invalid cost of living",
+    "Unmatched Census records",
+    "Unmatched BEA records",
+    "Unexpected row count",
+    "Unexpected city count",
+    "Unexpected occupation count"
+  ),
+  violations = c(
+    sum(is.na(final_data)),
+    sum(duplicated(final_data[c("AREA", "OCC_CODE")])),
+    sum(final_data$A_MEDIAN <= 0, na.rm = TRUE),
+    sum(final_data$TOT_EMP < 0, na.rm = TRUE),
+    sum(final_data$population <= 0, na.rm = TRUE),
+    sum(final_data$median_rent <= 0, na.rm = TRUE),
+    sum(final_data$cost_of_living <= 0, na.rm = TRUE),
+    sum(is.na(final_data$population) | is.na(final_data$median_rent)),
+    sum(is.na(final_data$cost_of_living)),
+    as.integer(nrow(final_data) != 50),
+    as.integer(n_distinct(final_data$AREA) != 10),
+    as.integer(n_distinct(final_data$OCC_CODE) != 5)
+  )
+) |>
+  mutate(status = if_else(violations == 0, "PASS", "FAIL"))
+
+print(validation_table, n = Inf)
+
+write_csv(validation_table, "data/processed/validation_table.csv")
+```
 
 ## Descriptive summaries
 
-Summary statistics, data quality checks, and exploratory charts.
+```{r summaries}
+summary(final_data)
+
+city_summary <- final_data |>
+  group_by(AREA_TITLE) |>
+  summarise(
+    total_employment = sum(TOT_EMP),
+    avg_median_salary = mean(A_MEDIAN),
+    avg_adjusted_salary = mean(adjusted_salary),
+    monthly_rent = first(median_rent),
+    avg_rent_burden = mean(rent_burden_pct)
+  ) |>
+  arrange(desc(avg_adjusted_salary))
+
+print(city_summary, n = Inf)
+
+write_csv(city_summary, "data/processed/city_summary.csv")
+```
+
+## Exploratory visualization
+
+```{r exploratory-chart}
+ggplot(city_summary,
+       aes(x = reorder(AREA_TITLE, avg_adjusted_salary),
+           y = avg_adjusted_salary)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(
+    title = "Cost-of-Living-Adjusted Salaries by Metro Area",
+    x = "Metropolitan Area",
+    y = "Average Adjusted Median Salary ($)"
+  ) +
+  theme_minimal()
+```
