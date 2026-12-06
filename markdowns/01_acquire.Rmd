@@ -10,17 +10,137 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-## Source 1: [name] ([web scraping / API / LLM extraction])
+## Source 1: Bureau of Labor Statistics (Web Scraping)
 
-What one row is: [ ]
+This source provides May 2024 occupational employment and wage statistics across metropolitan areas in the United States.
 
-## Source 2: [name]
+What one row is: One occupational employment and wage record for a geographic area and industry classification.
 
-What one row is: [ ]
+```{r bls-acquisition}
+library(tidyverse)
+library(rvest)
+library(readxl)
 
-## Source 3: [name]
+# Access the BLS website
+bls_page <- read_html("https://blsmon1.bls.gov/oes/tables.htm")
 
-What one row is: [ ]
+# Extract website links
+bls_links <- tibble(
+  text = bls_page |> html_elements("a") |> html_text2(),
+  url = bls_page |> html_elements("a") |> html_attr("href")
+)
+
+# Locate the metropolitan data file
+bls_file <- bls_links |>
+  filter(str_detect(url, "oesm24ma\\.zip$")) |>
+  pull(url) |>
+  first()
+
+bls_url <- paste0("https://blsmon1.bls.gov", bls_file)
+
+# Download the ZIP file
+temp_zip <- tempfile(fileext = ".zip")
+download.file(bls_url, temp_zip, mode = "wb")
+
+# Examine the files inside
+unzip(temp_zip, list = TRUE)
+
+# Extract the metropolitan area Excel file
+bls_excel <- unzip(
+  temp_zip,
+  files = "oesm24ma/MSA_M2024_dl.xlsx",
+  exdir = tempdir()
+)
+
+# Import the Excel data
+bls_raw <- read_excel(bls_excel)
+
+# Examine the dataset
+dim(bls_raw)
+names(bls_raw)
+head(bls_raw)
+
+# Save the raw BLS dataset
+dir.create("../data/raw", recursive = TRUE, showWarnings = FALSE)
+
+write_csv(bls_raw, "../data/raw/bls_raw.csv")
+```
+
+
+
+## Source 2: U.S. Census Bureau (Direct Data Download)
+
+This source provides population and median monthly gross rent estimates from the 2024 American Community Survey five-year estimates.
+
+What one row is: One geographic area containing either a population estimate or a median monthly rent estimate.
+
+```{r census-acquisition}
+library(readr)
+
+# Acquire median rent data
+census_rent <- read_delim(
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+  delim = "|",
+  show_col_types = FALSE
+)
+
+# Acquire population data
+census_population <- read_delim(
+  "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+  delim = "|",
+  show_col_types = FALSE
+)
+
+# Examine the datasets
+dim(census_rent)
+dim(census_population)
+
+# Save raw data
+dir.create("../data/raw", recursive = TRUE, showWarnings = FALSE)
+
+write_csv(census_rent, "../data/raw/census_rent.csv")
+write_csv(census_population, "../data/raw/census_population.csv")
+```
+
+
+
+## Source 3: Bureau of Economic Analysis (API)
+
+This source provides 2024 Regional Price Parities (RPP), which measure differences in the cost of living across metropolitan areas relative to the national average.
+
+What one row is: One metropolitan area with its regional price parity index for 2024.
+
+```{r bea-acquisition}
+library(httr2)
+library(tidyverse)
+
+# Request regional price parity data
+bea_response <- request("https://apps.bea.gov/api/data/") |>
+  req_url_query(
+    UserID = Sys.getenv("BEA_API_KEY"),
+    method = "GetData",
+    datasetname = "Regional",
+    TableName = "MARPP",
+    LineCode = "1",
+    GeoFips = "MSA",
+    Year = "2024",
+    ResultFormat = "JSON"
+  ) |>
+  req_perform()
+
+# Convert API response into a table
+bea_json <- resp_body_json(bea_response)
+
+bea_raw <- bind_rows(bea_json$BEAAPI$Results$Data)
+
+# Examine the dataset
+head(bea_raw)
+dim(bea_raw)
+
+# Save raw data
+write_csv(bea_raw, "../data/raw/bea_raw.csv")
+```
+
 
 ## Save the raw data
 
