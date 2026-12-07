@@ -6,17 +6,17 @@ ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public or Power BI) | [link] |
-| Recorded technical presentation (YouTube, unlisted) | [link] |
+| Dashboard (Tableau Public or Power BI) | | Dashboard (Tableau Public) | [View Dashboard](https://public.tableau.com/app/profile/trey.patrick/viz/ISA401Final_17966172960640/Story1) | |
+| Recorded technical presentation (YouTube, unlisted) | [Watch Presentation](https://youtu.be/WnnRUt7cFAU) |
 | This repository | https://github.com/henrysevcik/midwest-graduate-opportunities |
 
 ## Team
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Henry Sevcik | Data acquisition, cleaning, merge, and validation code | [link] |
-| Miles Muth | README documentation and presentation slides | [link] |
-| Trey Patrick | Interactive dashboard and visualizations | [link] |
+| Henry Sevcik | Data acquisition, cleaning, merge, and validation code | [Henry's Portfolio](https://henrysevcik.github.io/portfolio/#midwest-graduate-opportunities) |
+| Miles Muth | README documentation and presentation slides | [Miles's Portfolio](https://muthmd.github.io/portfolio/) | |
+| Trey Patrick | Interactive dashboard and visualizations | [Trey's Portfolio](https://github.com/TreyPatrick/portfolio/tree/main) |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
 back to this repository and the dashboard, and updates the Skills section of their portfolio
