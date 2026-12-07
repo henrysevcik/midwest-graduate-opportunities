@@ -6,7 +6,7 @@ ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public or Power BI) | | Dashboard (Tableau Public) | [View Dashboard](https://public.tableau.com/app/profile/trey.patrick/viz/ISA401Final_17966172960640/Story1) | |
+| Dashboard (Tableau Public) | [View Dashboard](https://public.tableau.com/app/profile/trey.patrick/viz/ISA401Final_17966172960640/Story1) |
 | Recorded technical presentation (YouTube, unlisted) | [Watch Presentation](https://youtu.be/WnnRUt7cFAU) |
 | This repository | https://github.com/henrysevcik/midwest-graduate-opportunities |
 
